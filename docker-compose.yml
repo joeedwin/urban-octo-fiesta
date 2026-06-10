@@ -1,0 +1,21 @@
+services:
+  splitledger:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      # Change this in production! Any long random string.
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-string}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      APP_URL: ${APP_URL:-http://localhost:4000}
+      # Optional: URL returning JSON {"rates": {"INR": 86.0, ...}} per USD
+      LIVE_FX_URL: ${LIVE_FX_URL:-}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-8}
+    volumes:
+      - splitledger_data:/app/data
+      - splitledger_uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  splitledger_data:
+  splitledger_uploads:

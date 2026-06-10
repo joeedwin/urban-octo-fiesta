@@ -1,0 +1,23 @@
+# Render.com Blueprint — deploy with "New > Blueprint" pointing at this repo.
+services:
+  - type: web
+    name: splitledger
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        fromService:
+          type: web
+          name: splitledger
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: LIVE_FX_URL
+        value: ""
+    disk:
+      name: splitledger-data
+      mountPath: /app/data
+      sizeGB: 1

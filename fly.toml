@@ -1,0 +1,31 @@
+# Fly.io configuration — `fly launch --copy-config` then `fly deploy`.
+app = "splitledger"
+primary_region = "sin"   # Singapore — closest region for Chennai users
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "4000"
+  DATABASE_PATH = "/app/data/splitledger.db"
+  UPLOAD_DIR = "/app/data/uploads"
+
+[[mounts]]
+  source = "splitledger_data"
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 4000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[checks]
+  [checks.health]
+    type = "http"
+    port = 4000
+    path = "/api/health"
+    interval = "30s"
+    timeout = "3s"
